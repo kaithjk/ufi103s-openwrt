@@ -19,4 +19,8 @@ sed -i 's/"device": "eth0"/"device": "br-lan"/g' /etc/board.json
 # Remove target-specific APK feed (msm89xx is not on downloads.openwrt.org)
 sed -i '\|/targets/msm89xx/msm8916/packages|d' /etc/apk/repositories.d/distfeeds.list 2>/dev/null || true
 
+# Local build: keep LAN off the 192.168.1.0/24 subnet used by the dev PC uplink
+uci set network.lan.ipaddr='192.168.10.1'
+uci set network.lan.netmask='255.255.255.0'
+
 uci commit

@@ -12,6 +12,7 @@ on:
           - all
           - uz801
           - uf02
+          - ufi103s
 
 env:
   UPLOAD_FIRMWARE: true
@@ -42,7 +43,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        device: ${{ fromJSON((inputs.device == 'all' || inputs.device == '') && '["uz801","uf02"]' || format('["{0}"]', inputs.device)) }}
+        device: ${{ fromJSON((inputs.device == 'all' || inputs.device == '') && '["uz801","uf02","ufi103s"]' || format('["{0}"]', inputs.device)) }}
 
     steps:
     - name: Checkout
@@ -121,6 +122,7 @@ jobs:
           ${{ env.FIRMWARE }}/openwrt-msm89xx-*-squashfs-gpt_both0.bin
           ${{ env.FIRMWARE }}/openwrt-msm89xx-*-squashfs-boot.img
           ${{ env.FIRMWARE }}/openwrt-msm89xx-*-squashfs-system.img
+          ${{ env.FIRMWARE }}/openwrt-msm89xx-*-squashfs-sysupgrade.bin
           ${{ env.FIRMWARE }}/openwrt-msm89xx-*.manifest
           ${{ env.FIRMWARE }}/openwrt-msm89xx-*-flash.sh
           ${{ env.FIRMWARE }}/openwrt-msm89xx-*-firmware.zip
